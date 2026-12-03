@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy - Soakurai Publisher</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 16px;color:#222}
+nav a{margin-right:1rem}code{background:#eee;padding:0 3px}</style></head><body>
+<nav><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></nav>
+<h1>Soakurai Publisher — Privacy Notice</h1>
+<p><b>Version 1.5 (2026-11-29).</b> The publisher will not sign in to YouTube until this version has been accepted</p>
+<p>(<code>pub.py privacy accept</code>). Any change to this file creates a new version that must be accepted again.</p>
+<h2>Who operates this tool</h2>
+<p>Soakurai Publisher is a self-hosted program run on the operator&#x27;s own computer to publish the operator&#x27;s own videos</p>
+<p>to the operator&#x27;s own YouTube channels. It is not offered to other users.</p>
+<p>Channels (each one authorised separately; each sign-in reaches only the channel chosen in Google&#x27;s account chooser):</p>
+<ul>
+<li><b>Soakurai</b> (gaming)</li>
+<li><b>The Bald Variant</b> (entertainment; added 2026-11-29)</li>
+</ul>
+<p>The tool keeps each channel&#x27;s records apart: a separate sign-in, a separate local database and separate approval</p>
+<p>records. Before every upload or edit it checks that the signed-in channel is the channel the video was approved for.</p>
+<ul>
+<li>Application: Soakurai Publisher</li>
+<li>Operator: Soakurai</li>
+<li>Contact for privacy questions or complaints: soakurai@gmail.com</li>
+</ul>
+<h2>YouTube API Services</h2>
+<p>This tool uses <b>YouTube API Services</b>. By using it you agree to be bound by the</p>
+<p>[YouTube Terms of Service](<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) (see also <code>terms-of-use.md</code>). Google&#x27;s handling of data is described in the</p>
+<p>[Google Privacy Policy](<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</p>
+<h2>What YouTube account access the tool asks for</h2>
+<p>When you sign in with Google, the tool asks for four permissions:</p>
+<p>| Permission | Why |</p>
+<p>|---|---|</p>
+<p>| Manage your YouTube videos (<code>youtube.upload</code>) | Upload the videos you have approved, with the title, description, visibility and publication time you approved. |</p>
+<p>| View your YouTube account (<code>youtube.readonly</code>) | Confirm that the signed-in channel is the channel you approved; check an uploaded video&#x27;s processing status; after an interrupted upload, look for the video among your recent uploads (by a private tag) so it is never uploaded twice. |</p>
+<p>| View YouTube Analytics reports for your content (<code>yt-analytics.readonly</code>) | Read the performance of your own videos (views, engaged views, watch time, average percentage viewed, audience retention curve, likes, comments, shares, subscribers gained/lost) for fixed windows after publication (first 2 days, 7 days, 28 days), so the Performance Analyst can learn which editorial choices work. Read only. |</p>
+<p>| See, edit and permanently delete your YouTube videos (<code>youtube.force-ssl</code>) | <b>Only</b> to change the title, description, tags or category of a video this tool uploaded, after you have approved that exact change, without uploading it again. |</p>
+<p>How the edit permission is limited: an edit changes only the text fields you approved (every other field is sent</p>
+<p>back unchanged), never visibility or the publication time, and only on videos the tool can identify as its own</p>
+<p>upload. Every edit is recorded locally with your approval. <b>The tool never deletes anything on YouTube</b>: it</p>
+<p>refuses every delete request in code, even though Google&#x27;s permission wording includes deletion.</p>
+<p>It does not ask for access to comment text, monetisation or revenue reports, other Google services, or any channel other than the operator&#x27;s channels listed above.</p>
+<h2>What data the tool retrieves and keeps</h2>
+<p>| Data | Source | Where it is kept | How long |</p>
+<p>|---|---|---|---|</p>
+<p>| Upload result and processing status of a video (e.g. uploaded/processed, privacy reported by YouTube) | YouTube API | Local database <code>api_records</code> table | <b>At most 30 days</b>, then deleted automatically (unless refreshed by a new status check) |</p>
+<p>| The video&#x27;s YouTube ID (needed to check its status) | YouTube API | Local database (the post record) | <b>At most 30 days after it was last confirmed</b> with YouTube; then removed from the record |</p>
+<p>| Your channel ID, your recent-upload list, tags of recent uploads | YouTube API | <b>Not stored</b> (used only during the request). The operator writes each of their own channel IDs into the tool&#x27;s configuration themselves, so every upload can be checked against the right channel | — |</p>
+<p>| Whether a video is scheduled or public, and when (publishing registry) | YouTube API | Local database <code>registry_platform</code> table | Kept as your publishing record; refreshed at each check |</p>
+<p>| A video&#x27;s current title on YouTube, when it differs from the approved one | YouTube API | Local database <code>registry_platform</code> table | <b>At most 30 days</b>, then deleted automatically |</p>
+<p>| Days already taken by videos scheduled outside the tool | YouTube API | Local database <code>queue_slots</code> table (no video IDs) | <b>At most 30 days</b> |</p>
+<p>| Performance metrics of your videos for the 48 h / 7 d / 28 d windows and their retention curves | YouTube Analytics API | Local database <code>perf_snapshots</code> table, keyed by the tool&#x27;s own clip/registry id (no video IDs) | As long as needed for the analysis (Developer Policies III.E.4.b), <b>provided the authorisation is confirmed at least every 30 days</b>. If it has not been confirmed for 30 days, or access is revoked or can no longer be refreshed, all of it is deleted automatically (immediately on revocation through the tool or a deletion request) |</p>
+<p>| Google sign-in tokens | Google | Windows Credential Manager (encrypted by Windows for your Windows user account); the short-lived access token is held only in memory | Until you revoke access, or sign-in is no longer valid |</p>
+<p>The following are <b>not</b> YouTube API data and are kept under the operator&#x27;s control: your original video files</p>
+<p>(read only, never modified or deleted), the titles, descriptions and tags you approve, your consent and approval</p>
+<p>records, the publishing history (without video IDs), and local operation logs.</p>
+<p>Expired API data is excluded from every screen and report even before it is deleted. Deletion runs every time</p>
+<p>the tool opens its database, and on request.</p>
+<h2>How the data is used and shared</h2>
+<ul>
+<li>Used only to publish your approved videos, to check that they were published correctly, and to analyse how your own</li>
+</ul>
+<p>videos perform so future editing decisions can improve (Performance Analyst).</p>
+<ul>
+<li><b>Not shared</b> with anyone other than Google/YouTube (the uploads themselves go to YouTube).</li>
+<li>No advertising, no third-party content, no analytics services, no cookies or tracking. All tool data stays on the</li>
+<li>Derived figures (medians, comparisons and recommendations about your own videos) are created only for you, kept</li>
+</ul>
+<p>locally, and never combined with any other channel&#x27;s data (Soakurai&#x27;s and The Bald Variant&#x27;s are kept and analysed</p>
+<p>separately). They are deleted with the analytics data on revocation.</p>
+<h2>Revoking access</h2>
+<ul>
+<li>At any time at Google: <b>[Google security settings → third-party access](<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>)</b>.</li>
+<li>Or in the tool: <code>pub.py youtube-auth revoke --confirm-network</code> (asks Google to revoke the token, then removes it</li>
+</ul>
+<p>from this computer and deletes all stored YouTube API data). For The Bald Variant add <code>--brand the-bald-variant</code>:</p>
+<p>each channel&#x27;s access is revoked separately and only that channel&#x27;s data is deleted.</p>
+<ul>
+<li>If the tool finds that its access no longer works, it deletes all stored YouTube API data straight away.</li>
+</ul>
+<h2>Deleting your data</h2>
+<ul>
+<li><code>pub.py privacy-delete-api-data</code> deletes <b>all YouTube API data stored by this tool immediately</b> (the policy</li>
+</ul>
+<p>allows up to 7 days; the tool does it at once).</p>
+<ul>
+<li>This <b>does not delete anything stored by YouTube</b> — your videos and their data on YouTube are managed in</li>
+</ul>
+<p>YouTube Studio.</p>
+<ul>
+<li>Your video files, approved texts and consent records are not YouTube API data; the operator can delete those</li>
+</ul>
+<p>separately.</p>
+<ul>
+<li>Requests can also be sent to: soakurai@gmail.com.</li>
+</ul>
+<h2>Changes</h2>
+<p>This notice is versioned. If it changes, the tool asks for it to be accepted again before signing in.</p></body></html>
